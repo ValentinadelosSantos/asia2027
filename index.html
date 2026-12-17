@@ -54,7 +54,7 @@ header .who{color:#cfe7e3;font-size:15px}
 </style>
 <header>
   <div class="wrap">
-    <div class="top"><h1>Asia 2027</h1><span class="who">4 meses con amigos</span></div>
+    <div class="top"><h1>Asia 2027</h1><span class="who">Grupo de Viaje CCEE 2027</span></div>
     <label class="pick" for="country">País <select id="country"></select></label>
     <div class="hero">
       <h2 id="cname"></h2>
@@ -158,6 +158,188 @@ const TRIP = [
        cancel:'2027-02-28', cancelNote:'Desde el 1 de marzo se cobran S$ 656,51. No se pueden cambiar las fechas',
        extra:'Solo se sube por escalera. Ayuda de Booking.com 24 h: +44 20 3320 2609'}
     ]}
+  ]},
+  {id:'malasia', name:'Malasia', places:[
+    {id:'kuala-lumpur', name:'Kuala Lumpur', area:'Malasia', stays:[
+      {kind:'Apartamentos', name:'Sky City Majestic', in:'2027-03-17', out:'2027-03-19',
+       id:'5046.982.492', via:'Booking.com', by:'Adrián', with:'Todo el grupo (2 apartamentos de 5)',
+       guest:'Adrian Elena', hours:'Check-in de 15:00 a 00:00 · check-out de 06:00 a 11:00',
+       address:'Majestic Residence 8-16, 50250 Kuala Lumpur, Malasia', phone:'+60 11 1166 1750',
+       room:'2 apartamentos superiores de 1 dormitorio · 5 adultos en cada uno', incl:'Cocina, lavadora, secadora, terraza, sauna, wifi, aire acondicionado, toallas y ropa de cama. Sin comidas',
+       price:'MYR 934,72 (aprox. US$ 228) para los 10, con limpieza, servicio e impuesto turístico', pay:'Se paga en el alojamiento, solo en efectivo',
+       cancelText:'Gratis, sin cargo en cualquier momento',
+       extra:'Al llegar piden un depósito de MYR 200 en efectivo, que se devuelve al salir. Ayuda de Booking.com 24 h: +44 20 3320 2609'}
+    ]}
+  ]},
+  {id:'filipinas', name:'Filipinas', places:[
+    {id:'bohol', name:'Bohol', area:'Isla Panglao', stays:[
+      {kind:'Hotel', name:"Conrada's Place Hotel and Resort", in:'2027-03-19', out:'2027-03-21',
+       id:'1038065578', via:'Agoda', by:'Agustín', with:'A confirmar', guest:'Agustin Nicoletti',
+       address:'Purok 7 Ester Lim Drive, Tawala, Panglao, Bohol, Filipinas 6340', phone:'',
+       room:'5 habitaciones Deluxe con camas separadas, contiguas · 10 adultos', incl:'Desayuno, agua, café y té, wifi, estacionamiento',
+       price:'PHP 16.530,77 para los 10', pay:'Agoda lo cobra en USD el 3 de marzo, a la tarjeta de Agustín',
+       cancel:'2027-03-05', cancelNote:'Con menos de 14 días de aviso se cobra el total'}
+    ]},
+    {id:'el-nido', name:'El Nido', area:'Palawan', stays:[
+      {kind:'Hotel', name:'Barco El Nido Hotel', in:'2027-03-21', out:'2027-03-25',
+       id:'1038077962', via:'Agoda', by:'Agustín', with:'A confirmar', guest:'Agustin Nicoletti',
+       address:'Balinsasayaw Rd, Barangay Buena Suerte, El Nido, Palawan, Filipinas', phone:'+63 962 219 8830',
+       room:'5 habitaciones privadas cuádruples con 2 cuchetas dobles · 10 adultos', incl:'Desayuno, agua, wifi',
+       price:'PHP 71.843,60 para los 10', pay:'Agoda lo cobra en USD el 17 de marzo, a la tarjeta de Agustín',
+       cancel:'2027-03-19', cancelNote:'Con menos de 2 días de aviso se cobra el total'}
+    ]},
+    {id:'manila', name:'Manila', area:'Makati', stays:[
+      {kind:'Hotel', name:'Privato Makati', in:'2027-03-26', out:'2027-03-28',
+       id:'5044043453192547587', ref:'N° de referencia para el huésped: 1084943970', via:'Voucher', by:'Rafael', with:'A confirmar', guest:'Rafael Hernández',
+       address:'9745 Kamagong St., Makati, Manila, Filipinas 1203', phone:'+63 2 5318 7000',
+       room:'5 habitaciones Executive con 2 camas · 10 adultos', incl:'Wifi',
+       price:'CNY 1.957,58 para los 10', pay:'Pago posterior: se cobra a la tarjeta de Rafael el equivalente en su moneda',
+       cancel:'2027-03-20', cancelNote:'Con menos de 6 días de aviso se cobra el total'}
+    ]}
+  ]},
+  {id:'japon', name:'Japón', places:[
+    {id:'tokio', name:'Tokio', area:'Iidabashi, Shinjuku', stays:[
+      {kind:'Apartamento', name:'New Iidabashi Family Hotel (New飯田橋ファミリーホテル)', in:'2027-03-28', out:'2027-04-01',
+       id:'6430.514.391', via:'Booking.com', by:'Rafael', with:'A confirmar', guest:'Rafael Hernández',
+       hours:'Check-in desde las 15:00 · check-out hasta las 11:00',
+       address:'Shimomiyabicho 1-1, Murakami Bldg 3F, Shinjuku, Tokio 162-0822 · 東京都新宿区下宮比町1-1 村上ビル3階', phone:'+81 90 3902 2941',
+       room:'Apartamento de 2 dormitorios para 10 adultos', incl:'Cocina, horno, lavadora, secadora, balcón y terraza, aire acondicionado, calefacción, wifi. Sin comidas',
+       price:'¥125.400 (aprox. UYU 31.765) para los 10, IVA incluido', pay:'La confirmación no dice cuándo se cobra',
+       cancel:'2027-03-22', cancelNote:'Desde el 23 de marzo se cobran ¥167.200. No se pueden cambiar las fechas',
+       extra:'Cerca de la estación Iidabashi. No tiene estacionamiento. Ayuda de Booking.com 24 h: +44 20 3320 2609'}
+    ]},
+    {id:'osaka', name:'Osaka', area:'Tenroku, Kita-ku', stays:[
+      {kind:'Apartamento', name:'IBUNOYA Tenroku (IBUNOYA天六), piso entero', in:'2027-04-01', out:'2027-04-06',
+       id:'', via:'Booking.com', by:'Agustín', with:'A confirmar', guest:'Agustín Nicoletti La Paz',
+       hours:'Check-in de 15:00 a 23:00 · check-out de 06:00 a 10:00',
+       address:'Honjo-higashi 2-3-23, Teiwa Bldg 2F, Kita-ku, Osaka 531-0074 · 大阪市北区本庄東2-3-23 テイワビル2階', phone:'+81 90 5040 3878',
+       room:'Apartamento de 2 dormitorios (piso entero) para 10 adultos', incl:'Cocina, tostadora, lavadora, secadora, streaming, aire acondicionado, calefacción, wifi. Sin comidas',
+       price:'¥114.625 (aprox. UYU 29.690) para los 10, con limpieza e impuesto municipal', pay:'La confirmación no dice cuándo se cobra',
+       cancel:'2027-02-17', cancelNote:'Desde el 18 de febrero se cobran ¥95.625. No se pueden cambiar las fechas',
+       extra:'El check-out es temprano: a las 10:00. No tiene estacionamiento. Ayuda de Booking.com 24 h: +44 20 3320 2609'}
+    ]}
+  ]},
+  {id:'china', name:'China', places:[
+    {id:'shanghai', name:'Shanghái', area:'Universidad y el Bund', stays:[
+      {kind:'Curso', name:'Sanda University (上海杉达学院)', in:'2027-04-06', out:'2027-04-09',
+       address:'2727 Jinhai Road, Pudong, Shanghái 201209 · 上海市浦东新区金海路2727号',},
+      {kind:'Hotel', name:'River House Near The Peoples Square And The Bund', in:'2027-04-09', out:'2027-04-10',
+       id:'1051457290', ref:'Booking.com 6873376600', via:'Agoda', by:'Valentina', with:'Todo el grupo (8, en una habitación familiar)',
+       address:'Yishui Mansion, 933 Suzhou Road, Huangpu, Shanghái 200001', phone:'',
+       room:'1 habitación familiar Superior · 8 adultos', incl:'Wifi',
+       price:'CNY 1.688', pay:'Se paga en el hotel (Agoda no cobró nada)',
+       cancel:'2027-04-06', cancelNote:'Con menos de 3 días de aviso se cobra el total'}
+    ]},
+    {id:'pekin', name:'Pekín', area:'Jianguomen, Dongcheng', stays:[
+      {kind:'Hotel', name:'Howard Johnson Paragon Hotel Beijing (北京宝辰饭店)', in:'2027-04-10', out:'2027-04-13',
+       id:'1051460218', via:'Agoda', by:'Carolina', with:'A confirmar', guest:'Carolina Nuñez',
+       address:'18 Jian Nei Da Jie, Jianguomen, Dongcheng, Pekín 100005 · 北京东城区建国门内大街甲18号', phone:'',
+       room:'4 habitaciones Classic Twin · 8 adultos', incl:'Desayuno para 1 sola persona, gimnasio, TV por cable, estacionamiento, wifi',
+       price:'CNY 9.989,27 para los 8', pay:'Paga más tarde: Agoda cobra a la tarjeta de Carolina el equivalente en su moneda',
+       cancel:'2027-04-09', cancelNote:'Con menos de 1 día de aviso se cobra la primera noche',
+       extra:'La reserva incluye desayuno para una sola persona, no para todos'}
+    ]},
+    {id:'zhangjiajie', name:'Zhangjiajie', area:'Wulingyuan, Hunan', stays:[
+      {kind:'Lodge', name:'All Seasons Lodge', in:'2027-04-13', out:'2027-04-15',
+       id:'6278236164', via:'Booking.com', by:'Valentina', with:'A confirmar',
+       hours:'Check-in de 14:00 a 00:00 · check-out de 06:00 a 12:00',
+       address:'Tianzi Rd, 150 m al oeste del puente Baofeng, Wulingyuan, Zhangjiajie, Hunan 427000', phone:'+86 744 555 9444',
+       room:'4 habitaciones · 8 adultos', incl:'Según el nombre del alojamiento: desayuno occidental, ascensor, lavandería gratis, venta de entradas y guía turístico. Confirmalo al llegar',
+       price:'CNY 1.671,84 para los 8, IVA incluido', pay:'Reservado con Visa, pero el pago lo gestiona el alojamiento',
+       cancelText:'No figura en las capturas: revisala en el mail de Booking.com'}
+    ]}
+  ]},
+  {id:'vietnam', name:'Vietnam', places:[
+    {id:'hanoi', name:'Hanói', area:'Hoàn Kiếm', stays:[
+      {kind:'Hotel', name:'Embrace Boutique Hanoi Hotel', in:'2027-04-15', out:'2027-04-16',
+       id:'6190351017', via:'Booking.com', by:'Manuel', with:'A confirmar', guest:'Manuel Silveira',
+       hours:'Check-in de 14:00 a 23:30 · check-out hasta las 12:00',
+       address:'31 Phố Hàng Vôi, Hoàn Kiếm, Hanói, Vietnam', phone:'+84 909 066 677',
+       room:'2 suites familiares con balcón · 8 adultos', incl:'Desayuno',
+       price:'VND 6.287.625 para los 8, IVA incluido', pay:'Se paga en el hotel, en VND (tarjeta o efectivo). Pueden retener un depósito temporal en la tarjeta de Manuel',
+       cancel:'2027-04-13', cancelNote:'Desde el 14 de abril se cobran VND 3.143.813 por habitación'}
+    ]},
+    {id:'sapa', name:'Sapa', area:'Valle de Lao Chải', stays:[
+      {kind:'Hotel', name:'Maison de Lao Chai', in:'2027-04-17', out:'2027-04-18',
+       id:'', via:'Booking.com', by:'Agustín', with:'A confirmar', guest:'Agustín Nicoletti La Paz',
+       hours:'Check-in de 13:00 a 21:00 · check-out de 11:00 a 11:30',
+       address:'Lao Chải 06, Sapa, Vietnam', phone:'+84 912 205 154',
+       room:'1 habitación familiar con vista a la montaña (3 personas: 1 cama doble y 1 individual) y 3 dobles superiores (cada una con 1 cama doble grande) · 9 adultos',
+       incl:'Desayuno, balcón con vista a la montaña, wifi, estacionamiento',
+       price:'VND 5.105.916 (aprox. UYU 7.881) para los 9, IVA incluido', pay:'Se paga en el hotel, en VND, solo con Visa o Mastercard',
+       cancel:'2027-04-14', cancelNote:'Desde el 15 de abril se cobra el total. No se pueden cambiar las fechas',
+       extra:'Hay que avisarle al alojamiento con anticipación a qué hora llegan'}
+    ]},
+    {id:'ninh-binh', name:'Ninh Binh', area:'Tam Coc', stays:[
+      {kind:'Ecolodge', name:'Tam Coc Mountain Ecolodge', in:'2027-04-19', out:'2027-04-20',
+       id:'5413.699.567', via:'Booking.com', by:'Valentina', with:'A confirmar',
+       hours:'Check-in de 14:00 a 22:00 · check-out de 07:00 a 12:00',
+       address:'Tam Coc Mountain Ecolodge, Ninh Binh, Vietnam', phone:'+84 944 256 985',
+       room:'2 habitaciones familiares con balcón (4 personas cada una, 2 camas dobles grandes) · 8 adultos',
+       incl:'Desayuno, terraza con vista a la montaña, wifi, estacionamiento',
+       price:'VND 3.386.700 (aprox. US$ 131) para los 8, IVA incluido', pay:'Se paga en el alojamiento, en VND, con tarjeta',
+       cancel:'2027-04-17', cancelNote:'Desde el 18 de abril se cobra el total. No se pueden cambiar las fechas',
+       extra:'Solo se sube por escalera'}
+    ]},
+    {id:'ha-long', name:'Ha Long', area:'Bãi Cháy', stays:[
+      {kind:'Hotel', name:'Ha Long Essence Hotel', in:'2027-04-20', out:'2027-04-21',
+       id:'6233.855.031', via:'Booking.com', by:'Adrián', with:'A confirmar', guest:'Adrian Elena',
+       hours:'Check-in desde las 14:00 · check-out de 11:30 a 12:00',
+       address:'HD7-35 Đường Hướng Dương, Bãi Cháy, Ha Long, Vietnam', phone:'+84 985 103 456',
+       room:'1 habitación familiar Deluxe (3 personas: 1 cama doble y 1 individual) y 3 dobles superiores (2 camas o 1 doble) · 9 adultos',
+       incl:'Wifi, aire acondicionado, minibar, estacionamiento gratis cerca. Sin comidas',
+       price:'VND 2.462.400 (aprox. US$ 94) para los 9, IVA incluido', pay:'Se paga en el hotel, en VND, solo con Visa o Mastercard',
+       cancel:'2027-04-14', cancelNote:'Desde el 15 de abril se cobra el total. No se pueden cambiar las fechas',
+       extra:'El spa y el gimnasio no están disponibles'},
+      {kind:'Crucero', name:'Luna Cruise Luxury Ha Long Bay', in:'2027-04-21', out:'2027-04-22',
+       id:'6190.388.572', via:'Booking.com', by:'Manuel', with:'A confirmar', guest:'Manuel Silveira',
+       hours:'Embarque de 12:00 a 12:30 · desembarco de 10:00 a 11:00',
+       address:'Bãi Cháy, Ha Long, Vietnam', phone:'+84 936 681 618',
+       room:'5 camarotes con vista al mar: 2 Superior Twin (2 camas), 2 Superior King (1 cama doble grande) y 1 Deluxe Twin con balcón y bañera (1 persona) · 9 adultos',
+       incl:'Todas las comidas y algunas bebidas, wifi',
+       price:'VND 41.664.420 (aprox. US$ 1.598) para los 9, IVA incluido', pay:'Se paga a bordo, en VND, solo con Visa o Mastercard',
+       cancel:'2027-04-13', cancelNote:'Desde el 14 de abril se cobra el total. No se pueden cambiar las fechas',
+       extra:'El embarque es solo de 12:00 a 12:30: lleguen con tiempo. No hay estacionamiento'}
+    ]},
+    {id:'hoi-an', name:'Hoi An', area:'Son Phong, cerca del casco antiguo', stays:[
+      {kind:'Hotel', name:'Hoian Central Hotel', in:'2027-04-22', out:'2027-04-23',
+       id:'6031.635.641', via:'Booking.com', by:'Carolina', with:'A confirmar', guest:'Carolina Nuñez',
+       hours:'Check-in de 14:00 a 23:30 · check-out hasta las 12:00',
+       address:'301 Nguyen Duy Hieu, Son Phong, Hoi An, Vietnam', phone:'+84 903 948 777',
+       room:'1 triple Deluxe (3 camas individuales), 1 doble superior (1 cama doble grande) y 2 dobles superiores con 2 camas · 9 adultos',
+       incl:'Desayuno, wifi, aire acondicionado, minibar, estacionamiento gratis cerca',
+       price:'VND 7.283.650 (aprox. US$ 279) para los 9, con IVA y cargo por servicio', pay:'Se paga en el hotel, en VND, con tarjeta',
+       cancel:'2027-04-18', cancelNote:'Desde el 19 de abril se cobra el total. No se pueden cambiar las fechas',
+       extra:'Solo se sube por escalera'}
+    ]},
+    {id:'da-nang', name:'Da Nang', area:'Son Tra, frente a la playa', stays:[
+      {kind:'Hotel', name:'Paris Deli Danang Beach Hotel', in:'2027-04-23', out:'2027-04-26',
+       id:'6090946257', via:'Booking.com', by:'Gabriel', with:'A confirmar', guest:'Gabriel Ayuto',
+       hours:'Check-in desde las 14:00 · check-out hasta las 12:00',
+       address:'236 Vo Nguyen Giap, Son Tra, Da Nang, Vietnam', phone:'+84 236 3896 666',
+       room:'4 habitaciones dobles superiores con 2 camas · 8 adultos', incl:'Desayuno',
+       price:'VND 15.660.000 para los 8, con IVA y cargo por servicio', pay:'Se paga en el hotel, en VND (tarjeta o efectivo). Pueden retener un depósito temporal en la tarjeta de Gabriel',
+       cancel:'2027-04-17', cancelNote:'Desde el 18 de abril se cobran VND 3.915.000 por habitación',
+       extra:'Hay que avisarle al hotel con anticipación a qué hora llegan'}
+    ]},
+    {id:'phu-quoc', name:'Phu Quoc', area:'Isla, zona Dương Tơ', stays:[
+      {kind:'Villa', name:'Crystal Sea Villa', in:'2027-04-26', out:'2027-04-28',
+       id:'5345.567.269', via:'Booking.com', by:'Carolina', with:'Todo el grupo (villa para los 9)', guest:'Carolina Nuñez',
+       hours:'Check-in de 14:00 a 23:00 · check-out de 08:00 a 12:00',
+       address:'Sunset Sanato, Đường Bào, Dương Tơ, Phú Quốc 92516, Vietnam', phone:'+84 375 855 523',
+       room:'Villa entera para 9 adultos', incl:'Piscina privada, jacuzzi, cocina, lavadora, balcón y terraza, aire acondicionado, wifi, estacionamiento. Sin comidas',
+       price:'VND 18.700.000 (aprox. US$ 717) para los 9, IVA incluido', pay:'Se paga en la villa, en VND. La confirmación no dice qué formas de pago aceptan',
+       cancel:'2027-04-24', cancelNote:'Desde el 25 de abril se cobra el total. No se pueden cambiar las fechas'}
+    ]},
+    {id:'ho-chi-minh', name:'Ho Chi Minh', area:'Distrito 1, Ben Thanh', stays:[
+      {kind:'Hotel', name:'Nicecy Hotel - Le Lai Street', in:'2027-04-28', out:'2027-04-30',
+       id:'5827490480', via:'Booking.com', by:'Valentina', with:'A confirmar',
+       hours:'Check-in de 14:00 a 23:00 · check-out hasta las 12:00',
+       address:'82 Đường Lê Lai, Phường Bến Thành, Ho Chi Minh, Vietnam', phone:'+84 904 763 299',
+       room:'4 habitaciones (la 1 es triple) · 9 adultos', incl:'Sin comidas',
+       price:'VND 16.475.694 para los 9, IVA incluido', pay:'La confirmación no dice cuándo se cobra',
+       cancelText:'Gratis hasta las 18:00 del día de llegada. Después se cobra la primera noche'}
+    ]}
   ]}
 ];
 
@@ -175,6 +357,7 @@ const allStays = c => c.places.flatMap(p => p.stays.map(s => ({...s, place:p})))
 const currentStay = c => allStays(c).find(s => day(s.in) <= today && today < day(s.out));
 
 let cur = null, sel = null;
+const setHash = id => { try { history.replaceState(null, '', '#' + id); } catch (e) {} };
 function render(cid, pid){
   const c = TRIP.find(x => x.id === cid) || TRIP[0];
   cur = c;
@@ -217,31 +400,31 @@ function showPlace(){
   document.getElementById('places').innerHTML = [sel].map(p => `
     <section class="place" id="${p.id}">
       <h3>${esc(p.name)} <span>${esc(p.area)}</span></h3>
-      ${p.stays.map(s => { const n = nights(s); return `
+      ${p.stays.map(s => { const n = nights(s), bk = !!s.via; return `
       <article class="card">
         <div class="head">
           <div class="kind">${esc(s.kind)}</div>
           <h4>${esc(s.name)}</h4>
           <div class="dates">
-            <div><small>Check-in</small><b>${short(s.in)}</b></div>
+            <div><small>${s.kind==='Traslado'?'Sale':'Check-in'}</small><b>${short(s.in)}</b></div>
             <span class="n">${n} ${n===1?'noche':'noches'}</span>
-            <div><small>Check-out</small><b>${short(s.out)}</b></div>
+            <div><small>${s.kind==='Traslado'?'Llega':'Check-out'}</small><b>${short(s.out)}</b></div>
           </div>
         </div>
-        <div class="code">
-          <div><small>N° de reserva · ${esc(s.via)}</small><b>${esc(s.id)}</b></div>
-          <button type="button" data-copy="${esc(s.id)}">Copiar</button>
-        </div>
+        ${bk ? `<div class="code">
+          <div><small>N° de reserva · ${esc(s.via)}</small><b>${s.id ? esc(s.id) : 'Pedírselo a ' + esc(s.by)}</b></div>
+          ${s.id ? `<button type="button" data-copy="${esc(s.id)}">Copiar</button>` : ''}
+        </div>` : ''}
         <dl>
-          <div><dt>Dormís con</dt><dd><span class="by"><i>${esc(s.with[0])}</i>${esc(s.with)}</span></dd></div>
-          <div><dt>Reservó</dt><dd>${esc(s.by)}</dd></div>
-          <div><dt>Dirección</dt><dd>${esc(s.address)}<br><a href="${maps(s.name + ', ' + s.address)}" target="_blank" rel="noopener">Abrir en Google Maps</a></dd></div>
-          <div><dt>Teléfono</dt><dd><a href="${tel(s.phone)}">${esc(s.phone)}</a></dd></div>
-          <div><dt>Habitación</dt><dd>${esc(s.room)}</dd></div>
-          <div><dt>Incluye</dt><dd>${esc(s.incl)}</dd></div>
-          <div><dt>Pago</dt><dd>${esc(s.price)}<br><span class="tag">${s.pay ? esc(s.pay) : 'Se cobra el ' + long(s.charge)}</span></dd></div>
-          <div><dt>Cancelación</dt><dd>Gratis hasta el ${long(s.cancel)}. ${esc(s.cancelNote)}.</dd></div>
-          <div><dt>Check-in con</dt><dd>Confirmación (impresa o en el celu) y documento a nombre de ${esc(s.guest || 'Valentina de los Santos')}</dd></div>
+          ${s.with ? `<div><dt>Dormís con</dt><dd><span class="by"><i>${esc(s.with[0])}</i>${esc(s.with)}</span></dd></div>` : ''}
+          ${s.by ? `<div><dt>Reservó</dt><dd>${esc(s.by)}</dd></div>` : ''}
+          ${s.address ? `<div><dt>Dirección</dt><dd>${esc(s.address)}<br><a href="${maps(s.name + ', ' + s.address)}" target="_blank" rel="noopener">Abrir en Google Maps</a></dd></div>` : ''}
+          ${bk || s.phone ? `<div><dt>Teléfono</dt><dd>${s.phone ? `<a href="${tel(s.phone)}">${esc(s.phone)}</a>` : 'No figura en la confirmación'}</dd></div>` : ''}
+          ${s.room ? `<div><dt>Habitación</dt><dd>${esc(s.room)}</dd></div>` : ''}
+          ${s.incl ? `<div><dt>Incluye</dt><dd>${esc(s.incl)}</dd></div>` : ''}
+          ${bk ? `<div><dt>Pago</dt><dd>${esc(s.price)}<br><span class="tag">${s.pay ? esc(s.pay) : 'Se cobra el ' + long(s.charge)}</span></dd></div>
+          <div><dt>Cancelación</dt><dd>${s.cancelText ? esc(s.cancelText) + '.' : `Gratis hasta el ${long(s.cancel)}. ${esc(s.cancelNote)}.`}</dd></div>
+          <div><dt>Check-in con</dt><dd>Confirmación (impresa o en el celu) y documento a nombre de ${esc(s.guest || 'Valentina de los Santos')}</dd></div>` : ''}
           ${s.ref ? `<div><dt>Otra referencia</dt><dd>${esc(s.ref)}</dd></div>` : ''}
           ${s.hours ? `<div><dt>Horarios</dt><dd>${esc(s.hours)}</dd></div>` : ''}
           ${s.extra ? `<div><dt>A tener en cuenta</dt><dd>${esc(s.extra)}</dd></div>` : ''}
@@ -255,7 +438,7 @@ document.addEventListener('click', async e => {
   const pb = e.target.closest('[data-p]');
   if (pb) {
     sel = cur.places.find(p => p.id === pb.dataset.p) || sel;
-    history.replaceState(null, '', '#' + sel.id);
+    setHash(sel.id);
     showPlace();
     document.getElementById('places').scrollIntoView({behavior:'smooth', block:'start'});
     return;
@@ -271,10 +454,10 @@ document.addEventListener('click', async e => {
 addEventListener('claude:export', e => e.detail.setRows('#places', TRIP.flatMap(c => allStays(c).map(s => ({
   'País': c.name, 'Lugar': s.place.name, 'Alojamiento': s.name, 'Check-in': s.in, 'Check-out': s.out,
   'N° de reserva': s.id, 'Reservó': s.by, 'Dormís con': s.with, 'Dirección': s.address, 'Teléfono': s.phone, 'Pago': s.price,
-  'Cancelación gratis hasta': s.cancel })))));
+  'Cancelación': s.cancelText || ('Gratis hasta ' + s.cancel) })))));
 
 document.getElementById('country').addEventListener('change', e => {
-  history.replaceState(null, '', '#' + e.target.value);
+  setHash(e.target.value);
   render(e.target.value);
 });
 
