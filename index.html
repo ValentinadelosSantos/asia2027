@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viaje por Asia 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b4d55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Asia 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;--sea:#0b4d55;--sea2:#0e6a6f;--lime:#d7f36b;--coral:#ff7a59;--bg:light-dark(#f6f4ee,#0c1b1d);--card:light-dark(#fff,#13292c);--ink:light-dark(#14262a,#eef3f1);--mute:light-dark(#5b6b6d,#9fb3b2);--line:light-dark(#e4e0d6,#22403f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff;padding-block:calc(28px + env(safe-area-inset-top,0px)) 26px}
+header .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(30px,7vw,44px);font-weight:700}
+header .who{color:#cfe7e3;font-size:15px}
+.pick{display:inline-flex;align-items:center;gap:10px;margin-top:18px;color:#cfe7e3;font-size:15px}
+.pick select{appearance:none;min-height:44px;padding:0 44px 0 18px;border-radius:999px;border:0;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230b2e32' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 18px center;color:#0b2e32;font:600 16px system-ui,-apple-system,sans-serif;cursor:pointer}
+.pick select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hero{margin-top:22px}
+.hero h2{font-size:clamp(32px,8vw,52px)}
+.hero .sum{color:#cfe7e3;margin-top:6px;font-size:17px}
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:6px;margin-top:20px}
+.route button{display:block;text-align:start;border:2px solid transparent;border-radius:10px;padding:10px 10px 9px;min-height:56px;background:var(--sea2);color:#fff;overflow:hidden}
+.route button[aria-pressed=true]{background:var(--lime);color:#0b2e32}
+.route button.now{border-color:var(--coral)}
+.hint{margin-top:8px;font-size:13px;color:#cfe7e3}
+.route b{display:block;font:600 16px/1.2 system-ui,-apple-system,sans-serif}
+.route span{font-size:13px;opacity:.85;white-space:nowrap}
+.tonight{margin-top:16px;background:#ffffff14;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tonight small{display:block;color:#cfe7e3;font-size:13px}
+.tonight strong{font:600 19px/1.2 system-ui,-apple-system,sans-serif}
+.tonight button{flex:none;border:0;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--coral);color:#fff;text-decoration:none;font-weight:600}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top"><h1>Asia 2027</h1><span class="who">4 meses con amigos</span></div>
+    <label class="pick" for="country">País <select id="country"></select></label>
+    <div class="hero">
+      <h2 id="cname"></h2>
+      <div class="sum" id="csum"></div>
+      <div class="route" id="route" role="group" aria-label="Lugares"></div>
+      <div class="hint">Tocá un lugar para ver su reserva</div>
+      <div class="tonight" id="tonight"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding-block:8px 48px}
+.place{padding-top:30px;scroll-margin-top:12px}
+.place>h3{font-size:clamp(26px,6vw,34px);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.place>h3 span{font:500 15px system-ui,-apple-system,sans-serif;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:14px;overflow:hidden}
+.card .head{padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.kind{font-size:13px;color:var(--mute)}
+.card h4{font:700 22px/1.15 system-ui,-apple-system,sans-serif;margin:2px 0 10px}
+.dates{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.dates div small{display:block;font-size:13px;color:var(--mute)}
+.dates div b{font:600 17px/1.2 system-ui,-apple-system,sans-serif}
+.dates .n{background:var(--sea);color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.dates div:last-child{text-align:end}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:light-dark(#eef6d2,#1d3326)}
+.code small{display:block;font-size:13px;color:var(--mute)}
+.code b{font:700 22px/1.1 system-ui,-apple-system,sans-serif;letter-spacing:.02em}
+.code button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:600}
+dl{margin:0;padding:6px 18px 10px}
+dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+dl div:last-child{border:0}
+dt{color:var(--mute);font-size:14px}
+dd{margin:0}
+dd a{color:var(--sea2);font-weight:600;text-decoration-thickness:1px}
+:root[data-theme=dark] dd a{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) dd a{color:var(--lime)}}
+.by{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.by i{width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;display:inline-grid;place-items:center;font:700 13px system-ui,-apple-system,sans-serif;font-style:normal}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;background:light-dark(#fff1e0,#3a2a1a);color:light-dark(#9a4a12,#ffc58f);margin-top:4px}
+footer{color:var(--mute);font-size:14px;padding-block:10px 40px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+<main class="wrap" id="places"></main>
+<footer class="wrap">Montos tal como figuran en cada confirmación. En las reservas de Agoda en rupias, el cargo en USD se calcula el día del cobro.</footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const TRIP = [
+  {id:'indonesia', name:'Indonesia', places:[
+    {id:'ubud', name:'Ubud', area:'Bali', stays:[
+      {kind:'Alojamiento', name:'Juli House by Mahaputra', in:'2027-03-02', out:'2027-03-03',
+       id:'1077226954', ref:'Booking.com 6069981193', via:'Agoda', by:'Carolina', with:'Carolina',
+       guest:'Carolina Nuñez',
+       address:'Jalan Bisma, Ubud, Bali, Indonesia 80582', phone:'+62 361 9087017',
+       room:'Habitación doble o con 2 camas · 2 adultos', incl:'Desayuno',
+       price:'IDR 654.075', pay:'Se paga en el hotel (Agoda no cobró nada)', cancel:'2027-02-23',
+       cancelNote:'Con menos de 7 días de aviso se cobra el total'},
+      {kind:'Alojamiento', name:'Juli House by Mahaputra', in:'2027-03-03', out:'2027-03-08',
+       id:'1036748026', via:'Agoda', by:'Valentina', with:'Adriana',
+       address:'Jalan Bisma, Ubud, Bali, Indonesia 80582', phone:'+62 361 9087017',
+       room:'Double or Twin Room · 1 habitación, 2 adultos, camas separadas', incl:'Desayuno, wifi',
+       price:'IDR 2.249.117', charge:'2027-02-26', cancel:'2027-02-28',
+       cancelNote:'Con menos de 3 días de aviso se cobra la primera noche'}
+    ]},
+    {id:'nusa-penida', name:'Nusa Penida', area:'Bali', stays:[
+      {kind:'Alojamiento', name:'Ring Sameton Resort Hotel', in:'2027-03-08', out:'2027-03-11',
+       id:'1037859922', via:'Agoda', by:'Valentina', with:'Adriana',
+       address:'Jalan Ped-Buyuk, Br. Bodong, Ped, Nusa Penida, Bali, Indonesia 80771', phone:'+62 366 5581521',
+       room:'Deluxe Suite with Twin Bed · 1 habitación, 2 adultos', incl:'Desayuno, copa de bienvenida, agua, café y té, wifi, estacionamiento, check-in exprés',
+       price:'IDR 1.950.000', charge:'2027-02-20', cancel:'2027-02-22',
+       cancelNote:'Con menos de 14 días de aviso se cobra el total'}
+    ]},
+    {id:'gili-trawangan', name:'Gili Trawangan', area:'Islas Gili, Lombok', stays:[
+      {kind:'Hostel', name:'Mad Monkey Gili Trawangan', in:'2027-03-11', out:'2027-03-13',
+       id:'1037845470', via:'Agoda', by:'Valentina', with:'Adriana',
+       address:'Jl. Pantai Gili Trawangan, Gili Indah, Pemenang, Lombok Utara, Indonesia 83352', phone:'+62 821 4793 6583',
+       room:'2 camas en dormitorio de 3 camas, solo mujeres · 2 adultos', incl:'Wifi',
+       price:'IDR 756.880', charge:'2027-03-02', cancel:'2027-03-04',
+       cancelNote:'Con menos de 7 días de aviso se cobra la primera noche'}
+    ]},
+    {id:'uluwatu', name:'Uluwatu', area:'Bali', stays:[
+      {kind:'Alojamiento', name:'Naturela Hotel', in:'2027-03-13', out:'2027-03-15',
+       id:'1036772682', via:'Agoda', by:'Valentina', with:'Adriana',
+       address:'Jl. Labuan Sait, Uluwatu, Bali, Indonesia 80361', phone:'+62 812 7002 2939',
+       room:'Standard · 1 habitación, 2 adultos, camas separadas', incl:'Wifi, estacionamiento, check-in exprés',
+       price:'IDR 913.730', charge:'2027-02-25', cancel:'2027-02-27',
+       cancelNote:'Con menos de 14 días de aviso se cobra el total'}
+    ]}
+  ]},
+  {id:'singapur', name:'Singapur', places:[
+    {id:'singapur-ciudad', name:'Singapur', area:'Jalan Besar', stays:[
+      {kind:'Hostel', name:'Wink at Jalan Besar', in:'2027-03-15', out:'2027-03-17',
+       id:'5016.209.075', via:'Booking.com', by:'Adrián', with:'Todo el grupo',
+       guest:'Adrian Elena', hours:'Check-in de 15:00 a 23:00 · check-out hasta las 11:00',
+       address:'134 Jalan Besar, Singapur 208852', phone:'+65 8902 4340',
+       room:'Habitación compartida mixta con 12 literas · 10 adultos', incl:'Desayuno, wifi, toallas, ropa de cama, artículos de aseo, aire acondicionado, caja de seguridad',
+       price:'US$ 1.026 aprox. (S$ 1.316,12) para los 10, impuestos incluidos', pay:'La confirmación no dice cuándo se cobra',
+       cancel:'2027-02-28', cancelNote:'Desde el 1 de marzo se cobran S$ 656,51. No se pueden cambiar las fechas',
+       extra:'Solo se sube por escalera. Ayuda de Booking.com 24 h: +44 20 3320 2609'}
+    ]}
+  ]}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const fmt = (s, o) => day(s).toLocaleDateString('es-UY', o);
+const short = s => fmt(s, {weekday:'short', day:'numeric', month:'short'});
+const long = s => fmt(s, {day:'numeric', month:'long'});
+const nights = st => Math.round((day(st.out) - day(st.in)) / 864e5);
+const t = new Date(); const today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+const maps = a => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a);
+const tel = p => 'tel:' + p.replace(/\s/g, '');
+
+const allStays = c => c.places.flatMap(p => p.stays.map(s => ({...s, place:p})));
+const currentStay = c => allStays(c).find(s => day(s.in) <= today && today < day(s.out));
+
+let cur = null, sel = null;
+function render(cid, pid){
+  const c = TRIP.find(x => x.id === cid) || TRIP[0];
+  cur = c;
+  try { localStorage.setItem('viaje-pais', c.id); } catch(e){}
+  const cs = document.getElementById('country');
+  cs.innerHTML = TRIP.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  cs.value = c.id;
+
+  const st = allStays(c).sort((a,b) => day(a.in) - day(b.in));
+  const first = st[0].in, last = st[st.length-1].out;
+  const total = st.reduce((n,s) => n + nights(s), 0);
+  document.getElementById('cname').textContent = c.name;
+  document.getElementById('csum').textContent =
+    `${long(first)} al ${long(last)} · ${total} noches · ${c.places.length} ${c.places.length===1?'lugar':'lugares'}`;
+
+  const now = currentStay(c);
+  const next = st.find(s => day(s.in) > today);
+  const focus = now || next || st[0];
+  sel = c.places.find(p => p.id === pid) || focus.place;
+
+  const tn = document.getElementById('tonight');
+  if (now) {
+    tn.innerHTML = `<div><small>Esta noche dormís en · ${esc(now.place.name)}</small><strong>${esc(now.name)}</strong></div><button type="button" data-p="${now.place.id}">Ver reserva</button>`;
+  } else if (next) {
+    const d = Math.round((day(next.in) - today) / 864e5);
+    tn.innerHTML = `<div><small>Próxima llegada · ${esc(next.place.name)}, ${short(next.in)}</small><strong>${esc(next.name)}</strong></div><button type="button" data-p="${next.place.id}">Faltan ${d} ${d===1?'día':'días'}</button>`;
+  } else {
+    tn.innerHTML = `<div><small>Etapa terminada</small><strong>${esc(c.name)} ya quedó atrás</strong></div>`;
+  }
+  showPlace();
+}
+
+function showPlace(){
+  const c = cur, now = currentStay(c);
+  document.getElementById('route').innerHTML = c.places.map(p => {
+    const n = p.stays.reduce((a,s) => a + nights(s), 0);
+    return `<button type="button" data-p="${p.id}" aria-pressed="${p.id===sel.id}" class="${now && now.place.id===p.id ? 'now' : ''}" title="${esc(p.name)}"><b>${esc(p.name)}</b><span>${n} ${n===1?'noche':'noches'}</span></button>`;
+  }).join('');
+
+  document.getElementById('places').innerHTML = [sel].map(p => `
+    <section class="place" id="${p.id}">
+      <h3>${esc(p.name)} <span>${esc(p.area)}</span></h3>
+      ${p.stays.map(s => { const n = nights(s); return `
+      <article class="card">
+        <div class="head">
+          <div class="kind">${esc(s.kind)}</div>
+          <h4>${esc(s.name)}</h4>
+          <div class="dates">
+            <div><small>Check-in</small><b>${short(s.in)}</b></div>
+            <span class="n">${n} ${n===1?'noche':'noches'}</span>
+            <div><small>Check-out</small><b>${short(s.out)}</b></div>
+          </div>
+        </div>
+        <div class="code">
+          <div><small>N° de reserva · ${esc(s.via)}</small><b>${esc(s.id)}</b></div>
+          <button type="button" data-copy="${esc(s.id)}">Copiar</button>
+        </div>
+        <dl>
+          <div><dt>Dormís con</dt><dd><span class="by"><i>${esc(s.with[0])}</i>${esc(s.with)}</span></dd></div>
+          <div><dt>Reservó</dt><dd>${esc(s.by)}</dd></div>
+          <div><dt>Dirección</dt><dd>${esc(s.address)}<br><a href="${maps(s.name + ', ' + s.address)}" target="_blank" rel="noopener">Abrir en Google Maps</a></dd></div>
+          <div><dt>Teléfono</dt><dd><a href="${tel(s.phone)}">${esc(s.phone)}</a></dd></div>
+          <div><dt>Habitación</dt><dd>${esc(s.room)}</dd></div>
+          <div><dt>Incluye</dt><dd>${esc(s.incl)}</dd></div>
+          <div><dt>Pago</dt><dd>${esc(s.price)}<br><span class="tag">${s.pay ? esc(s.pay) : 'Se cobra el ' + long(s.charge)}</span></dd></div>
+          <div><dt>Cancelación</dt><dd>Gratis hasta el ${long(s.cancel)}. ${esc(s.cancelNote)}.</dd></div>
+          <div><dt>Check-in con</dt><dd>Confirmación (impresa o en el celu) y documento a nombre de ${esc(s.guest || 'Valentina de los Santos')}</dd></div>
+          ${s.ref ? `<div><dt>Otra referencia</dt><dd>${esc(s.ref)}</dd></div>` : ''}
+          ${s.hours ? `<div><dt>Horarios</dt><dd>${esc(s.hours)}</dd></div>` : ''}
+          ${s.extra ? `<div><dt>A tener en cuenta</dt><dd>${esc(s.extra)}</dd></div>` : ''}
+        </dl>
+      </article>`; }).join('')}
+    </section>`).join('');
+}
+
+const toast = document.getElementById('toast');
+document.addEventListener('click', async e => {
+  const pb = e.target.closest('[data-p]');
+  if (pb) {
+    sel = cur.places.find(p => p.id === pb.dataset.p) || sel;
+    history.replaceState(null, '', '#' + sel.id);
+    showPlace();
+    document.getElementById('places').scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) {
+    try { await navigator.clipboard.writeText(cp.dataset.copy); toast.textContent = 'Copiado: ' + cp.dataset.copy; }
+    catch(err) { toast.textContent = 'No se pudo copiar'; }
+    toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1600);
+  }
+});
+
+addEventListener('claude:export', e => e.detail.setRows('#places', TRIP.flatMap(c => allStays(c).map(s => ({
+  'País': c.name, 'Lugar': s.place.name, 'Alojamiento': s.name, 'Check-in': s.in, 'Check-out': s.out,
+  'N° de reserva': s.id, 'Reservó': s.by, 'Dormís con': s.with, 'Dirección': s.address, 'Teléfono': s.phone, 'Pago': s.price,
+  'Cancelación gratis hasta': s.cancel })))));
+
+document.getElementById('country').addEventListener('change', e => {
+  history.replaceState(null, '', '#' + e.target.value);
+  render(e.target.value);
+});
+
+const h = location.hash.slice(1);
+const byPlace = TRIP.find(c => c.places.some(p => p.id === h));
+let start = TRIP.some(c => c.id === h) ? h : byPlace ? byPlace.id : null;
+if (!start) { try { start = localStorage.getItem('viaje-pais'); } catch(e){} }
+if (!start) start = (TRIP.find(c => currentStay(c)) || TRIP[0]).id;
+render(start, byPlace ? h : null);
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>
